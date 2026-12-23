@@ -54,7 +54,7 @@ jobs:
           for module in android compose; do
             cp "selfupdate-$module/build/outputs/aar/selfupdate-$module-release.aar" "release/selfupdate-$module-$VERSION.aar"
           done
-          cp "selfupdate-core/build/libs/selfupdate-core-$VERSION.jar" release/
+          cp selfupdate-core/build/libs/selfupdate-core.jar "release/selfupdate-core-$VERSION.jar"
           (cd release && sha256sum -- * > SHA256SUMS)
           prerelease=""
           case "$VERSION" in *-*) prerelease="--prerelease" ;; esac
