@@ -13,6 +13,13 @@ concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  # Maven Central often answers shared CI machines with "429 Too Many Requests". Keep retrying for about four
+  # minutes instead of Gradle's default of a few seconds.
+  GRADLE_OPTS: >-
+    -Dorg.gradle.internal.repository.max.tentatives=9
+    -Dorg.gradle.internal.repository.initial.backoff=1000
+
 jobs:
   build:
     name: Build, lint and unit tests
