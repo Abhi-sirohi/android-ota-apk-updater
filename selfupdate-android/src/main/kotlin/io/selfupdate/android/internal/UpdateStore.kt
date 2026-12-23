@@ -45,11 +45,9 @@ internal class UpdateStore(file: File) {
         get() = get("automaticChecks") != "false"
         set(value) = put("automaticChecks" to value.toString())
 
-    @Synchronized
-    private fun get(key: String): String? = values.getProperty(key)
+    private fun get(key: String): String? = synchronized(FILE_LOCK) { values.getProperty(key) }
 
-    @Synchronized
-    private fun put(vararg entries: Pair<String, String?>) {
+    private fun put(vararg entries: Pair<String, String?>): Unit = synchronized(FILE_LOCK) {
         for ((key, value) in entries) if (value == null) values.remove(key) else values.setProperty(key, value)
         try {
             val output = storage.startWrite()
@@ -85,6 +83,14 @@ internal class UpdateStore(file: File) {
         override fun getValue(thisRef: UpdateStore, property: kotlin.reflect.KProperty<*>) = parse(get(key))
         override fun setValue(thisRef: UpdateStore, property: kotlin.reflect.KProperty<*>, value: UpdateInfo?) =
             put(key to value?.let(StandardResponseParser::encode))
+    }
+
+    private companion object {
+        /**
+         * Shared by all instances: opening an [AtomicFile] deletes a write in progress, and two instances exist
+         * for a moment when the SDK is initialized again.
+         */
+        val FILE_LOCK = Any()
     }
 }
 
