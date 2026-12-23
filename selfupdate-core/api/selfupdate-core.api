@@ -1,0 +1,337 @@
+public final class io/selfupdate/core/CleanupPolicy : java/lang/Enum {
+	public static final field AFTER_INSTALL Lio/selfupdate/core/CleanupPolicy;
+	public static final field AFTER_INSTALL_ATTEMPT Lio/selfupdate/core/CleanupPolicy;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/selfupdate/core/CleanupPolicy;
+	public static fun values ()[Lio/selfupdate/core/CleanupPolicy;
+}
+
+public abstract interface class io/selfupdate/core/HeaderProvider {
+	public abstract fun getHeaders ()Ljava/util/Map;
+}
+
+public final class io/selfupdate/core/InstallMethod : java/lang/Enum {
+	public static final field INSTALLER_ACTIVITY Lio/selfupdate/core/InstallMethod;
+	public static final field PACKAGE_INSTALLER Lio/selfupdate/core/InstallMethod;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/selfupdate/core/InstallMethod;
+	public static fun values ()[Lio/selfupdate/core/InstallMethod;
+}
+
+public abstract interface annotation class io/selfupdate/core/InternalSelfUpdateApi : java/lang/annotation/Annotation {
+}
+
+public final class io/selfupdate/core/RetryPolicy {
+	public static final field Companion Lio/selfupdate/core/RetryPolicy$Companion;
+	public static final field DEFAULT Lio/selfupdate/core/RetryPolicy;
+	public static final field NONE Lio/selfupdate/core/RetryPolicy;
+	public fun <init> (I)V
+	public fun <init> (IJ)V
+	public fun <init> (IJJ)V
+	public synthetic fun <init> (IJJILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun delayAfterAttempt (I)J
+	public final fun getInitialDelayMillis ()J
+	public final fun getMaxAttempts ()I
+	public final fun getMaxDelayMillis ()J
+}
+
+public final class io/selfupdate/core/RetryPolicy$Companion {
+}
+
+public final class io/selfupdate/core/SelfUpdateConfig {
+	public final fun getAppId ()Ljava/lang/String;
+	public final fun getAutomaticCheckIntervalMillis ()J
+	public final fun getCleanupPolicy ()Lio/selfupdate/core/CleanupPolicy;
+	public final fun getConnectTimeoutMillis ()J
+	public final fun getHeaderProvider ()Lio/selfupdate/core/HeaderProvider;
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getInstallMethod ()Lio/selfupdate/core/InstallMethod;
+	public final fun getNotificationTitle ()Ljava/lang/String;
+	public final fun getReadTimeoutMillis ()J
+	public final fun getResponseParser ()Lio/selfupdate/core/UpdateResponseParser;
+	public final fun getRetryPolicy ()Lio/selfupdate/core/RetryPolicy;
+	public final fun getUpdateUrl ()Ljava/lang/String;
+	public final fun isAllowInsecureHttp ()Z
+	public final fun isAllowMeteredDownload ()Z
+	public final fun isAllowRoamingDownload ()Z
+	public final fun isCheckOnAppStart ()Z
+	public final fun isCheckOnInitialize ()Z
+	public final fun isRequireChecksum ()Z
+	public final fun isVerifyChecksum ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/SelfUpdateConfig$Builder {
+	public fun <init> ()V
+	public final fun addHeader (Ljava/lang/String;Ljava/lang/String;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun build ()Lio/selfupdate/core/SelfUpdateConfig;
+	public final fun setAllowInsecureHttp (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setAllowMeteredDownload (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setAllowRoamingDownload (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setAppId (Ljava/lang/String;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setAutomaticCheckInterval (JLjava/util/concurrent/TimeUnit;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setCheckOnAppStart (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setCheckOnInitialize (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setCleanupPolicy (Lio/selfupdate/core/CleanupPolicy;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setConnectTimeout (JLjava/util/concurrent/TimeUnit;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setHeaderProvider (Lio/selfupdate/core/HeaderProvider;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setInstallMethod (Lio/selfupdate/core/InstallMethod;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setNotificationTitle (Ljava/lang/String;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setReadTimeout (JLjava/util/concurrent/TimeUnit;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setRequireChecksum (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setResponseParser (Lio/selfupdate/core/UpdateResponseParser;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setRetryPolicy (Lio/selfupdate/core/RetryPolicy;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setUpdateUrl (Ljava/lang/String;)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+	public final fun setVerifyChecksum (Z)Lio/selfupdate/core/SelfUpdateConfig$Builder;
+}
+
+public final class io/selfupdate/core/StandardResponseParser : io/selfupdate/core/UpdateResponseParser {
+	public static final field Companion Lio/selfupdate/core/StandardResponseParser$Companion;
+	public static final field SCHEMA_VERSION I
+	public fun <init> ()V
+	public fun parse (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/StandardResponseParser$Companion {
+	public final fun encode (Lio/selfupdate/core/UpdateInfo;)Ljava/lang/String;
+}
+
+public abstract interface class io/selfupdate/core/UpdateCallback {
+	public abstract fun onError (Lio/selfupdate/core/UpdateError;)V
+	public abstract fun onUpToDate ()V
+	public abstract fun onUpdateAvailable (Lio/selfupdate/core/UpdateInfo;)V
+}
+
+public final class io/selfupdate/core/UpdateError {
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;)V
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;Z)V
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;ZLjava/lang/Integer;)V
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;ZLjava/lang/Integer;Ljava/lang/String;)V
+	public fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;ZLjava/lang/Integer;Ljava/lang/String;Ljava/lang/Long;)V
+	public synthetic fun <init> (Lio/selfupdate/core/UpdateErrorCode;Ljava/lang/String;Ljava/lang/Throwable;ZLjava/lang/Integer;Ljava/lang/String;Ljava/lang/Long;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCause ()Ljava/lang/Throwable;
+	public final fun getCode ()Lio/selfupdate/core/UpdateErrorCode;
+	public final fun getHttpStatus ()Ljava/lang/Integer;
+	public final fun getMessage ()Ljava/lang/String;
+	public final fun getRetryAfterMillis ()Ljava/lang/Long;
+	public final fun getServerErrorCode ()Ljava/lang/String;
+	public final fun isRecoverable ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/UpdateErrorCode : java/lang/Enum {
+	public static final field APP_ID_MISMATCH Lio/selfupdate/core/UpdateErrorCode;
+	public static final field CHECKSUM_MISMATCH Lio/selfupdate/core/UpdateErrorCode;
+	public static final field DOWNLOAD_FAILED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field HTTP_ERROR Lio/selfupdate/core/UpdateErrorCode;
+	public static final field INSTALLATION_FAILED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field INSTALL_PERMISSION_REQUIRED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field INVALID_APK Lio/selfupdate/core/UpdateErrorCode;
+	public static final field INVALID_DOWNLOAD_URL Lio/selfupdate/core/UpdateErrorCode;
+	public static final field INVALID_RESPONSE Lio/selfupdate/core/UpdateErrorCode;
+	public static final field NETWORK_ERROR Lio/selfupdate/core/UpdateErrorCode;
+	public static final field NOT_INITIALIZED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field NO_UPDATE_AVAILABLE Lio/selfupdate/core/UpdateErrorCode;
+	public static final field OPERATION_CANCELLED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field OPERATION_IN_PROGRESS Lio/selfupdate/core/UpdateErrorCode;
+	public static final field RATE_LIMITED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field REQUEST_TIMEOUT Lio/selfupdate/core/UpdateErrorCode;
+	public static final field SIGNATURE_MISMATCH Lio/selfupdate/core/UpdateErrorCode;
+	public static final field STORAGE_ERROR Lio/selfupdate/core/UpdateErrorCode;
+	public static final field UNAUTHORIZED Lio/selfupdate/core/UpdateErrorCode;
+	public static final field UNKNOWN Lio/selfupdate/core/UpdateErrorCode;
+	public static final field UNSUPPORTED_SCHEMA Lio/selfupdate/core/UpdateErrorCode;
+	public static final field VERSION_MISMATCH Lio/selfupdate/core/UpdateErrorCode;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/selfupdate/core/UpdateErrorCode;
+	public static fun values ()[Lio/selfupdate/core/UpdateErrorCode;
+}
+
+public final class io/selfupdate/core/UpdateException : java/lang/Exception {
+	public fun <init> (Lio/selfupdate/core/UpdateError;)V
+	public final fun getError ()Lio/selfupdate/core/UpdateError;
+}
+
+public final class io/selfupdate/core/UpdateInfo {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAppId ()Ljava/lang/String;
+	public final fun getDownloadUrl ()Ljava/lang/String;
+	public final fun getFileSize ()Ljava/lang/Long;
+	public final fun getMinSupportedVersion ()Ljava/lang/Long;
+	public final fun getPublishedAt ()Ljava/lang/String;
+	public final fun getReleaseNotes ()Ljava/lang/String;
+	public final fun getSha256 ()Ljava/lang/String;
+	public final fun getVersionCode ()J
+	public final fun getVersionName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isMandatory ()Z
+	public final fun toBuilder ()Lio/selfupdate/core/UpdateInfo$Builder;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/UpdateInfo$Builder {
+	public fun <init> ()V
+	public final fun build ()Lio/selfupdate/core/UpdateInfo;
+	public final fun setAppId (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setDownloadUrl (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setFileSize (Ljava/lang/Long;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setMandatory (Z)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setMinSupportedVersion (Ljava/lang/Long;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setPublishedAt (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setReleaseNotes (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setSha256 (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setVersionCode (J)Lio/selfupdate/core/UpdateInfo$Builder;
+	public final fun setVersionName (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo$Builder;
+}
+
+public final class io/selfupdate/core/UpdateParseException : java/lang/Exception {
+	public fun <init> (Ljava/lang/String;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;)V
+	public fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lio/selfupdate/core/UpdateErrorCode;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/Throwable;Lio/selfupdate/core/UpdateErrorCode;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCode ()Lio/selfupdate/core/UpdateErrorCode;
+}
+
+public final class io/selfupdate/core/UpdatePolicy {
+	public static final field INSTANCE Lio/selfupdate/core/UpdatePolicy;
+	public static final fun evaluate (JLio/selfupdate/core/UpdateInfo;)Lio/selfupdate/core/UpdateResult;
+	public static final fun isMandatory (JLio/selfupdate/core/UpdateInfo;)Z
+	public static final fun isUpdateAvailable (JLio/selfupdate/core/UpdateInfo;)Z
+}
+
+public abstract interface class io/selfupdate/core/UpdateResponseParser {
+	public abstract fun parse (Ljava/lang/String;)Lio/selfupdate/core/UpdateInfo;
+}
+
+public abstract class io/selfupdate/core/UpdateResult {
+}
+
+public final class io/selfupdate/core/UpdateResult$Available : io/selfupdate/core/UpdateResult {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public final fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/UpdateResult$Error : io/selfupdate/core/UpdateResult {
+	public fun <init> (Lio/selfupdate/core/UpdateError;)V
+	public final fun getError ()Lio/selfupdate/core/UpdateError;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/UpdateResult$UpToDate : io/selfupdate/core/UpdateResult {
+	public static final field INSTANCE Lio/selfupdate/core/UpdateResult$UpToDate;
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract class io/selfupdate/core/UpdateState {
+	public static final field Companion Lio/selfupdate/core/UpdateState$Companion;
+	public synthetic fun <init> (Lio/selfupdate/core/UpdateState$Type;Lio/selfupdate/core/UpdateInfo;Lio/selfupdate/core/UpdateError;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun getError ()Lio/selfupdate/core/UpdateError;
+	public final fun getType ()Lio/selfupdate/core/UpdateState$Type;
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+	public static final fun percentOf (JJ)I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/UpdateState$Cancelled : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$Checking : io/selfupdate/core/UpdateState {
+	public static final field INSTANCE Lio/selfupdate/core/UpdateState$Checking;
+}
+
+public final class io/selfupdate/core/UpdateState$Companion {
+	public final fun percentOf (JJ)I
+}
+
+public final class io/selfupdate/core/UpdateState$Completed : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$DownloadQueued : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$Downloading : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;JJ)V
+	public final fun getDownloadedBytes ()J
+	public final fun getProgressPercent ()I
+	public final fun getTotalBytes ()J
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$Failed : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateError;Lio/selfupdate/core/UpdateInfo;)V
+	public fun getError ()Lio/selfupdate/core/UpdateError;
+}
+
+public final class io/selfupdate/core/UpdateState$Idle : io/selfupdate/core/UpdateState {
+	public static final field INSTANCE Lio/selfupdate/core/UpdateState$Idle;
+}
+
+public final class io/selfupdate/core/UpdateState$Installing : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$ReadyToInstall : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$Type : java/lang/Enum {
+	public static final field CANCELLED Lio/selfupdate/core/UpdateState$Type;
+	public static final field CHECKING Lio/selfupdate/core/UpdateState$Type;
+	public static final field COMPLETED Lio/selfupdate/core/UpdateState$Type;
+	public static final field DOWNLOADING Lio/selfupdate/core/UpdateState$Type;
+	public static final field DOWNLOAD_QUEUED Lio/selfupdate/core/UpdateState$Type;
+	public static final field FAILED Lio/selfupdate/core/UpdateState$Type;
+	public static final field IDLE Lio/selfupdate/core/UpdateState$Type;
+	public static final field INSTALLING Lio/selfupdate/core/UpdateState$Type;
+	public static final field READY_TO_INSTALL Lio/selfupdate/core/UpdateState$Type;
+	public static final field UPDATE_AVAILABLE Lio/selfupdate/core/UpdateState$Type;
+	public static final field UP_TO_DATE Lio/selfupdate/core/UpdateState$Type;
+	public static final field VERIFYING Lio/selfupdate/core/UpdateState$Type;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lio/selfupdate/core/UpdateState$Type;
+	public static fun values ()[Lio/selfupdate/core/UpdateState$Type;
+}
+
+public final class io/selfupdate/core/UpdateState$UpToDate : io/selfupdate/core/UpdateState {
+	public static final field INSTANCE Lio/selfupdate/core/UpdateState$UpToDate;
+}
+
+public final class io/selfupdate/core/UpdateState$UpdateAvailable : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/UpdateState$Verifying : io/selfupdate/core/UpdateState {
+	public fun <init> (Lio/selfupdate/core/UpdateInfo;)V
+	public fun getUpdateInfo ()Lio/selfupdate/core/UpdateInfo;
+}
+
+public final class io/selfupdate/core/internal/ResolvedDownload {
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public final fun getHeaders ()Ljava/util/Map;
+	public final fun getUrl ()Ljava/lang/String;
+}
+
+public final class io/selfupdate/core/internal/UpdateClient {
+	public fun <init> (Lio/selfupdate/core/SelfUpdateConfig;)V
+	public final fun fetchLatest (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun resolveDownload (Ljava/lang/String;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+}
+
+public final class io/selfupdate/core/internal/UpdateStateMachine {
+	public fun <init> ()V
+	public final fun getState ()Lkotlinx/coroutines/flow/StateFlow;
+	public final fun reset ()V
+	public final fun transitionTo (Lio/selfupdate/core/UpdateState;)Z
+}
+

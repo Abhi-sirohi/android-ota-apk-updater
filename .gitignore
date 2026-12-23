@@ -1,0 +1,38 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.kotlin/
+.cxx/
+.externalNativeBuild/
+captures/
+*.apk
+*.aab
+*.hprof
+
+# IDE (user-specific, may contain account details)
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Signing material and credentials
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+keystore.properties
+*.gpg
+*.asc
+.env
+.env.*
+!.env.example
+
+# Python sample backend
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+sample-backend/data/
