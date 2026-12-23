@@ -1,6 +1,7 @@
 # Android OTA APK Updater
 
 [![CI](https://github.com/Abhi-sirohi/android-ota-apk-updater/actions/workflows/ci.yml/badge.svg)](https://github.com/Abhi-sirohi/android-ota-apk-updater/actions/workflows/ci.yml)
+[![Maven Central](https://img.shields.io/maven-central/v/io.github.abhi-sirohi/selfupdate-android)](https://central.sonatype.com/artifact/io.github.abhi-sirohi/selfupdate-android)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84.svg)
 
@@ -21,9 +22,6 @@ The SDK's main class is `SelfUpdateKit`.
 > Google Play does not allow apps to update themselves this way. Use this only for apps you distribute yourself.
 
 ## Install
-
-> Not on Maven Central yet. Until the first release, run `./gradlew publishToMavenLocal` and use version
-> `1.0.0-SNAPSHOT` from `mavenLocal()`.
 
 ```kotlin
 dependencies {
