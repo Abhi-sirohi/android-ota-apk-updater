@@ -65,7 +65,7 @@ internal class SessionInstaller(private val context: Context) : ApkInstaller {
         val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
             setAppPackageName(context.packageName)
             setSize(apk.length())
-            if (Build.VERSION.SDK_INT >= 26) setInstallReason(PackageManager.INSTALL_REASON_USER)
+            setInstallReason(PackageManager.INSTALL_REASON_USER)
         }
         val id = installer.createSession(params)
         try {

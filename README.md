@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/Abhi-sirohi/android-ota-apk-updater/actions/workflows/ci.yml/badge.svg)](https://github.com/Abhi-sirohi/android-ota-apk-updater/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-3DDC84.svg)
+![Android 9+](https://img.shields.io/badge/Android-9%2B-3DDC84.svg)
 
 In-app updates for Android apps distributed outside Google Play. Host an APK and a small JSON file, and
 your app can update itself.
@@ -32,7 +32,7 @@ dependencies {
 }
 ```
 
-Requires `minSdk` 24 and `compileSdk` 36. Permissions are added to your manifest automatically.
+Requires Android 9 (`minSdk` 28) or later and `compileSdk` 36. Permissions are added to your manifest automatically.
 
 ## Quick start
 

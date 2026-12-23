@@ -28,7 +28,6 @@ import org.junit.runner.RunWith
 import org.junit.runners.MethodSorters
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
-import org.robolectric.annotation.Config
 import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
@@ -94,12 +93,6 @@ class AndroidIntegrationTest {
         val intent = SelfUpdateKit.createInstallPermissionIntent(app)
         assertEquals(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, intent.action)
         assertEquals("package:${app.packageName}", intent.dataString)
-    }
-
-    @Test @Config(sdk = [24])
-    fun `old Android versions have no per-app permission`() {
-        assertTrue(SelfUpdateKit.canRequestPackageInstalls(app))
-        assertEquals(Settings.ACTION_SECURITY_SETTINGS, SelfUpdateKit.createInstallPermissionIntent(app).action)
     }
 
     @Test fun `a - calls before initialization report an error instead of throwing`() {

@@ -103,16 +103,15 @@ library versions that work with both. `consumer-test` guards this.
 
 ## Deprecated Android APIs
 
-`PackageInfo.signatures`, `PackageInfo.versionCode` and `GET_SIGNATURES` are used below API 28, where nothing else
-exists. `GET_SIGNATURES` is also set on newer versions, because API 28 only reads the certificates of an APK *file*
-when it is. All signers are compared, which avoids the known weakness of checking only the first.
+`GET_SIGNATURES` is requested together with `GET_SIGNING_CERTIFICATES`, because API 28 only reads the certificates
+of an APK *file* when it is. `PackageInfo.signatures` is only read if `signingInfo` is missing, as in Robolectric
+tests. All signers are compared, which avoids the known weakness of checking only the first.
 
 ## Signature rule
 
 An APK is accepted if its set of signers equals the installed app's, or if both have a single signer and the
 installed certificate is part of the APK's key rotation history. This mirrors Android's own rule, which the system
-applies again. It is slightly stricter: returning to a key that was rotated away is refused. Rotation history is
-only available from API 28.
+applies again. It is slightly stricter: returning to a key that was rotated away is refused.
 
 ## Managed devices
 

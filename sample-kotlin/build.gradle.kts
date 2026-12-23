@@ -11,7 +11,7 @@ android {
 
     defaultConfig {
         applicationId = sampleId
-        minSdk = 24
+        minSdk = 28
         targetSdk = 36
         // Build an "update" with: ./gradlew :sample-kotlin:assembleDebug -PsampleVersion=2
         versionCode = providers.gradleProperty("sampleVersion").getOrElse("1").toInt()
