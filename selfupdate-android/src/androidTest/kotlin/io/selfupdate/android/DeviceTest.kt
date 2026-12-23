@@ -82,7 +82,13 @@ class DeviceTest {
         withTimeout(30_000) { SelfUpdateKit.stateFlow.first { it.type == type } }
     }
 
-    private fun externalFiles() = File(context.getExternalFilesDir(null), "selfupdate").listFiles().orEmpty().toList()
+    /** DownloadManager deletes files in the background, so they can outlive the call that removes them. */
+    private fun assertDownloadsDeleted() {
+        val directory = File(context.getExternalFilesDir(null), "selfupdate")
+        val deadline = System.currentTimeMillis() + 10_000
+        while (directory.listFiles().orEmpty().isNotEmpty() && System.currentTimeMillis() < deadline) Thread.sleep(50)
+        assertEquals(emptyList<File>(), directory.listFiles().orEmpty().toList())
+    }
 
     @Test fun readsIdentityFromApkFiles() {
         val inspector = SystemPackageInspector(context)
@@ -111,7 +117,7 @@ class DeviceTest {
         val failed = downloadUntil(UpdateState.Type.FAILED)
         // Everything up to the version check passed: redirect, headers, transfer, checksum, signature.
         assertEquals("${failed.error}", UpdateErrorCode.VERSION_MISMATCH, failed.error?.code)
-        assertEquals("system copy deleted", emptyList<File>(), externalFiles())
+        assertDownloadsDeleted()
     }
 
     @Test fun rejectsTamperedDownloads() {
@@ -127,7 +133,7 @@ class DeviceTest {
         runBlocking {
             withTimeout(10_000) { SelfUpdateKit.stateFlow.first { it.type == UpdateState.Type.CANCELLED } }
         }
-        assertEquals(emptyList<File>(), externalFiles())
+        assertDownloadsDeleted()
     }
 
     @Test fun reportsHttpErrorsFromTheSystemDownloader() {
